@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электромонтаж Алматы | Профи</title>
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --dark: #121212;
+            --card-bg: #1e1e1e;
+            --light: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: var(--dark);
+            color: var(--light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { padding: 40px 20px; max-width: 800px; width: 100%; text-align: center; }
+
+        h1 { font-size: 2.5rem; background: linear-gradient(to right, #ffcc00, #ff9900); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Сетка услуг */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .card h3 { color: var(--primary); margin-top: 0; }
+
+        .wa-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            margin: 20px 0;
+        }
+
+        .social-links { margin-top: 40px; display: flex; justify-content: center; gap: 20px; }
+        .social-link { color: #888; text-decoration: none; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Электромонтаж в Алматы</h1>
+        <p>Квалифицированная помощь. Работаю по всем районам города.</p>
+
+        <div class="services-grid">
+            <div class="card"><h3>Ремонт</h3><p>Поиск и устранение неисправностей, коротких замыканий</p></div>
+            <div class="card"><h3>Точки</h3><p>Установка и перенос розеток, выключателей, диммеров</p></div>
+            <div class="card"><h3>Щиты</h3><p>Сборка и монтаж электрощитов, замена автоматов, УЗО</p></div>
+            <div class="card"><h3>Освещение</h3><p>Монтаж люстр, бра, точечных светильников и LED</p></div>
+            <div class="card"><h3>Монтаж</h3><p>Прокладка кабеля, штробление, разводка "под ключ"</p></div>
+            <div class="card"><h3>Автоматика</h3><p>Подключение генераторов, реле напряжения, защита</p></div>
+        </div>
+
+        <a href="https://wa.me/77071234567" class="wa-button">ЗАКАЗАТЬ РАБОТУ В WHATSAPP</a>
+
+        <div class="social-links">
+            <a href="https://t.me/ваш_юзернейм" class="social-link">Telegram</a>
+            <a href="https://instagram.com/ваш_ник" class="social-link">Instagram</a>
+        </div>
+    </div>
+
+</body>
+</html>
