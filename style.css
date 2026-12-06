@@ -1,0 +1,263 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080a0f;
+  --panel: #11151e;
+  --panel-light: #191f2b;
+  --gold: #d6b46a;
+  --gold-light: #f0d69a;
+  --text: #f0f1f5;
+  --muted: #a0a8b7;
+  --blue: #3188e8;
+  --red: #e34e5b;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #25202a 0%, transparent 55%),
+    linear-gradient(145deg, #080a0f, #10141d 65%, #080a0f);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.quiz {
+  width: 100%;
+  max-width: 600px;
+  padding: 28px;
+  background: linear-gradient(145deg, #171c27, #10141c);
+  border: 1px solid rgba(214, 180, 106, 0.28);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(214, 180, 106, 0.06);
+  animation: appear 0.65s ease both;
+}
+
+.quiz-header {
+  /* Полоса прогресса теста */
+
+  .progress-container {
+    width: 100%;
+    height: 7px;
+    margin-top: 25px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #292e39;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #a77c32, #f0d69a);
+    box-shadow: 0 0 12px rgba(214, 180, 106, 0.45);
+    transition: width 0.45s ease;
+  }
+  margin-bottom: 28px;
+}
+
+.brand {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.quiz-header h2 {
+  margin: 12px 0;
+  color: var(--gold-light);
+  font-size: 26px;
+}
+
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  background: rgba(214, 180, 106, 0.08);
+  color: #c4bdaf;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.score {
+  margin-bottom: 25px;
+  color: var(--gold);
+  font-size: 16px;
+  text-align: center;
+}
+
+h1 {
+  min-height: 90px;
+  color: var(--text);
+  font-size: 25px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: 1px solid #343d4c;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #202735, #171d28);
+  color: #e7eaf0;
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:not(:disabled):hover {
+  border-color: var(--gold);
+  background: #292b31;
+  box-shadow: 0 0 16px rgba(214, 180, 106, 0.12);
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* Правильный ответ — синий */
+
+button.correct {
+  background: linear-gradient(135deg, #123d68, #15538b);
+  border-color: #398de0;
+  color: #e5f2ff;
+  box-shadow: 0 0 18px rgba(49, 136, 232, 0.2);
+  animation: answerIn 0.3s ease;
+}
+
+/* Неправильный ответ — красный */
+
+button.wrong {
+  background: linear-gradient(135deg, #5a202b, #812b38);
+  border-color: #e34e5b;
+  color: #ffe9eb;
+  box-shadow: 0 0 18px rgba(227, 78, 91, 0.18);
+  animation: answerIn 0.3s ease;
+}
+
+/* Кнопка следующего вопроса */
+
+button.next {
+  margin-top: 15px;
+  background: linear-gradient(135deg, #b18b43, #dfbd75);
+  border: 1px solid #edcf91;
+  color: #17130b;
+  font-weight: bold;
+  box-shadow: 0 5px 18px rgba(214, 180, 106, 0.16);
+}
+
+button.next:hover {
+  background: linear-gradient(135deg, #c39b50, #f0d69a);
+  box-shadow: 0 0 22px rgba(214, 180, 106, 0.3);
+}
+
+.result {
+  margin-top: 20px;
+  color: var(--gold-light);
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes answerIn {
+  from {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .quiz {
+    padding: 19px;
+    border-radius: 16px;
+  }
+
+  .quiz-header h2 {
+    font-size: 23px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  button {
+    padding: 16px 13px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Полоса прогресса теста */
+
+.progress-container {
+  width: 100%;
+  height: 7px;
+  margin-top: 25px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #292e39;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #a77c32, #f0d69a);
+  box-shadow: 0 0 12px rgba(214, 180, 106, 0.45);
+  transition: width 0.45s ease;
+}
