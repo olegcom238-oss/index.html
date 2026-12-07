@@ -41,27 +41,10 @@ body {
   animation: appear 0.65s ease both;
 }
 
-.quiz-header {
+
   /* Полоса прогресса теста */
 
-  .progress-container {
-    width: 100%;
-    height: 7px;
-    margin-top: 25px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: #292e39;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
-  }
-
-  .progress-bar {
-    width: 0%;
-    height: 100%;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #a77c32, #f0d69a);
-    box-shadow: 0 0 12px rgba(214, 180, 106, 0.45);
-    transition: width 0.45s ease;
-  }
+  .quiz-header {
   margin-bottom: 28px;
 }
 
