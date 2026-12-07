@@ -7,7 +7,7 @@ const FILES = [
   "./script.js",
   "./questions.json",
   "./manifest.json",
-  "./icons/icon.svg",
+  "./icon.svg",
 ];
 
 self.addEventListener("install", (event) => {
