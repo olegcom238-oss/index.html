@@ -1,0 +1,20 @@
+{
+  "name": "Электротехника — Тестирование",
+  "short_name": "Тесты электрика",
+  "description": "Тренировочные тесты по электротехнике и электробезопасности",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080a0f",
+  "theme_color": "#11151e",
+  "lang": "ru",
+  "icons": [
+  {
+    "src": "icon.svg",
+    "sizes": "any",
+    "type": "image/svg+xml",
+    "purpose": "any"
+  }
+  ]
+}
